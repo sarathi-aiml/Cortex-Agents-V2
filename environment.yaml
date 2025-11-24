@@ -1,0 +1,15 @@
+name: app_environment
+channels:
+  - snowflake
+dependencies:
+  - numpy=1.25.2
+  - pandas=2.0.3
+  - pydantic=2.8.2
+  - python=3.11.*
+  - python-dateutil=2.8.2
+  - python-dotenv=1.1.0
+  - requests=2.32.3
+  - snowflake-snowpark-python=1.39.1
+  - sseclient-py=1.8.0
+  - streamlit=1.42.0
+  - urllib3=2.5.0

@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
+from typing_extensions import Literal
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,12 +28,13 @@ class CortexSearchCitation(BaseModel):
     """
     CortexSearchCitation
     """ # noqa: E501
+    type: Literal['cortex_search'] = Field("cortex_search", description="The type of citation.")
     index: StrictInt
     search_result_id: StrictStr
     doc_id: StrictStr
     doc_title: StrictStr
     text: StrictStr
-    __properties: ClassVar[List[str]] = ["index", "search_result_id", "doc_id", "doc_title", "text"]
+    __properties: ClassVar[List[str]] = ["type", "index", "search_result_id", "doc_id", "doc_title", "text"]
 
     model_config = ConfigDict(
         populate_by_name=True,

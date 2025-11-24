@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
+from typing_extensions import Literal
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,11 +28,12 @@ class WebSearchCitation(BaseModel):
     """
     WebSearchCitation
     """ # noqa: E501
+    type: Literal['web_search'] = Field("web_search", description="The type of citation.")
     start_index: StrictInt
     end_index: StrictInt
     source_url: StrictStr
     text: StrictStr
-    __properties: ClassVar[List[str]] = ["start_index", "end_index", "source_url", "text"]
+    __properties: ClassVar[List[str]] = ["type", "start_index", "end_index", "source_url", "text"]
 
     model_config = ConfigDict(
         populate_by_name=True,

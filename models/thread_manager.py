@@ -2,10 +2,11 @@ import os
 import requests
 import streamlit as st
 from dotenv import load_dotenv
+from models.db_manager import get_sf_connection
+load_dotenv('.env')
 
-load_dotenv('env.dev')
-
-PAT = os.getenv("CORTEX_AGENT_DEMO_PAT")
+session = get_sf_connection()
+PAT = session.sql("CALL HEMA.HEMA_CDS_HEOR.GET_HEMA_SNOWFLAKE_SECRET('HEMA_CHATBOT_TOKEN');").collect()[0][0]
 HOST = os.getenv("CORTEX_AGENT_DEMO_HOST")
 
 def create_new_thread():

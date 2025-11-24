@@ -34,7 +34,7 @@ class Annotation(BaseModel):
     oneof_schema_1_validator: Optional[CortexSearchCitation] = None
     # data type: WebSearchCitation
     oneof_schema_2_validator: Optional[WebSearchCitation] = None
-    actual_instance: Optional[Union[CortexSearchCitation, WebSearchCitation]] = None
+    actual_instance: Optional[Union[CortexSearchCitation, WebSearchCitation]] = Field(default=None, discriminator="type")
     one_of_schemas: Set[str] = { "CortexSearchCitation", "WebSearchCitation" }
 
     model_config = ConfigDict(
@@ -44,6 +44,8 @@ class Annotation(BaseModel):
 
 
     discriminator_value_class_map: Dict[str, str] = {
+        'cortex_search': 'CortexSearchCitation',
+        'web_search': 'WebSearchCitation'
     }
 
     def __init__(self, *args, **kwargs) -> None:
@@ -162,5 +164,4 @@ class Annotation(BaseModel):
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""
         return pprint.pformat(self.model_dump())
-
 
